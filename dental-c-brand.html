@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental C — Manual de Identidade Visual</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #1B2A4A;
+    --navy-light: #243558;
+    --blue: #2E6FD9;
+    --blue-light: #4A8FEF;
+    --mint: #3ECFB2;
+    --mint-light: #5EDFC4;
+    --white: #FFFFFF;
+    --off: #F7F9FC;
+    --gray: #8A9AB5;
+    --gray-light: #E8EDF5;
+    --text: #1B2A4A;
+    --text-secondary: #5A6B8A;
+  }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; color: var(--text); background: var(--off); }
+
+  /* NAV */
+  nav { background: var(--navy); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo svg { width: 36px; height: 36px; }
+  .nav-logo span { color: white; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .nav-tag { color: var(--mint); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+  nav ul { display: flex; gap: 32px; list-style: none; }
+  nav ul a { color: rgba(255,255,255,0.65); font-size: 13px; text-decoration: none; letter-spacing: 0.3px; transition: color 0.2s; }
+  nav ul a:hover { color: white; }
+
+  /* HERO */
+  .hero { background: var(--navy); padding: 100px 40px 80px; text-align: center; }
+  .hero-eyebrow { color: var(--mint); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px; }
+  .hero h1 { color: white; font-size: 56px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 20px; }
+  .hero h1 span { color: var(--mint); }
+  .hero p { color: rgba(255,255,255,0.55); font-size: 18px; line-height: 1.6; max-width: 520px; margin: 0 auto 48px; }
+
+  /* LOGO SHOWCASE */
+  .logo-showcase { background: var(--navy-light); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 60px 40px; max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+  .logo-variant { padding: 36px 24px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .logo-variant.dark { background: var(--navy); }
+  .logo-variant.light { background: #F7F9FC; }
+  .logo-variant.color { background: var(--blue); }
+  .logo-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+  .logo-variant.dark .logo-label { color: rgba(255,255,255,0.4); }
+  .logo-variant.light .logo-label { color: #8A9AB5; }
+  .logo-variant.color .logo-label { color: rgba(255,255,255,0.6); }
+
+  /* SECTIONS */
+  section { padding: 80px 40px; max-width: 1080px; margin: 0 auto; }
+  .section-tag { color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-size: 36px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 12px; }
+  .section-desc { color: var(--text-secondary); font-size: 16px; line-height: 1.6; max-width: 560px; margin-bottom: 48px; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--gray-light); margin: 0 40px; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .color-card { border-radius: 12px; overflow: hidden; }
+  .color-swatch { height: 100px; }
+  .color-info { background: white; padding: 14px 16px; border: 1px solid var(--gray-light); border-top: none; border-radius: 0 0 12px 12px; }
+  .color-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+  .color-hex { font-size: 11px; font-family: 'Courier New', monospace; color: var(--text-secondary); }
+  .color-role { font-size: 10px; color: var(--gray); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* TYPOGRAPHY */
+  .type-grid { display: grid; gap: 24px; }
+  .type-row { background: white; border: 1px solid var(--gray-light); border-radius: 12px; padding: 28px 32px; display: flex; align-items: baseline; gap: 32px; }
+  .type-meta { min-width: 160px; }
+  .type-label { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .type-spec { font-size: 12px; color: var(--text-secondary); font-family: monospace; }
+  .type-sample { flex: 1; color: var(--text); }
+
+  /* SPACING */
+  .spacing-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .spacing-item { background: white; border: 1px solid var(--gray-light); border-radius: 10px; padding: 20px 16px; text-align: center; }
+  .spacing-bar { background: var(--blue); border-radius: 3px; margin: 0 auto 12px; }
+  .spacing-token { font-size: 11px; font-family: monospace; color: var(--blue); font-weight: 700; margin-bottom: 2px; }
+  .spacing-px { font-size: 10px; color: var(--text-secondary); }
+
+  /* ICONS */
+  .icon-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .icon-card { background: white; border: 1px solid var(--gray-light); border-radius: 10px; padding: 20px; text-align: center; }
+  .icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: #EEF3FB; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .icon-name { font-size: 10px; color: var(--text-secondary); }
+
+  /* COMPONENTS */
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .comp-card { background: white; border: 1px solid var(--gray-light); border-radius: 12px; padding: 32px; }
+  .comp-title { font-size: 12px; font-weight: 700; color: var(--text-secondary); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--gray-light); }
+
+  /* BUTTONS */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-secondary { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+  .btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--gray-light); }
+  .btn-mint { background: var(--mint); color: var(--navy); }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+  .badge-blue { background: #EEF3FB; color: var(--blue); }
+  .badge-mint { background: #E0FAF5; color: #0F7A66; }
+  .badge-orange { background: #FEF3E6; color: #C05C0A; }
+  .badge-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  /* INPUT */
+  .input-demo { width: 100%; padding: 11px 16px; border: 1.5px solid var(--gray-light); border-radius: 8px; font-size: 14px; color: var(--text); outline: none; margin-bottom: 12px; transition: border 0.2s; }
+  .input-demo:focus { border-color: var(--blue); }
+  .input-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; display: block; }
+
+  /* CARD COMPONENT */
+  .ui-card { background: white; border: 1px solid var(--gray-light); border-radius: 16px; overflow: hidden; }
+  .ui-card-header { padding: 20px 24px; border-bottom: 1px solid var(--gray-light); display: flex; align-items: center; gap: 12px; }
+  .ui-card-body { padding: 20px 24px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+  .avatar-mint { background: var(--mint); color: var(--navy); }
+
+  /* ALERT */
+  .alert { border-radius: 10px; padding: 14px 16px; font-size: 14px; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .alert-info { background: #EEF3FB; color: #1B4FA8; border-left: 3px solid var(--blue); }
+  .alert-success { background: #E0FAF5; color: #0F5744; border-left: 3px solid var(--mint); }
+  .alert-warn { background: #FEF3E6; color: #7A3A0A; border-left: 3px solid #F59E0B; }
+
+  /* VOICE */
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .voice-card { border-radius: 12px; padding: 24px; }
+  .voice-yes { background: #E0FAF5; border: 1px solid #3ECFB2; }
+  .voice-no { background: #FEE2E2; border: 1px solid #FCA5A5; }
+  .voice-tag { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+  .voice-yes .voice-tag { color: #0F5744; }
+  .voice-no .voice-tag { color: #991B1B; }
+  .voice-item { font-size: 14px; line-height: 1.6; padding: 6px 0; display: flex; align-items: flex-start; gap: 8px; }
+  .voice-yes .voice-item { color: #0F5744; }
+  .voice-no .voice-item { color: #991B1B; }
+
+  /* MOTION */
+  .motion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .motion-card { background: white; border: 1px solid var(--gray-light); border-radius: 12px; padding: 24px; text-align: center; }
+  .motion-demo { width: 48px; height: 48px; border-radius: 10px; background: var(--blue); margin: 0 auto 16px; }
+  .motion-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .motion-spec { font-size: 11px; font-family: monospace; color: var(--text-secondary); }
+
+  /* PHOTOGRAPHY */
+  .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .photo-card { border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; position: relative; display: flex; align-items: flex-end; }
+  .photo-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 16px; background: linear-gradient(to top, rgba(27,42,74,0.7) 0%, transparent 60%); }
+  .photo-caption { color: white; font-size: 12px; font-weight: 600; }
+
+  /* FOOTER */
+  footer { background: var(--navy); color: rgba(255,255,255,0.5); text-align: center; padding: 40px; font-size: 13px; }
+  footer strong { color: white; }
+
+  @media (max-width: 768px) {
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .comp-grid { grid-template-columns: 1fr; }
+    .logo-showcase { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    .hero h1 { font-size: 36px; }
+    .spacing-grid { grid-template-columns: repeat(3, 1fr); }
+    .icon-grid { grid-template-columns: repeat(3, 1fr); }
+    .motion-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span style="display:flex;align-items:center;height:32px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Dental C logo">   <defs>     <style>       .mark { fill: none; stroke: #ffffff; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }       .word { fill: #ffffff; font-family: Arial, Helvetica, sans-serif; font-size: 132px; font-weight: 700; letter-spacing: -2px; }     </style>   </defs>    <!-- Tooth + C mark -->   <g transform="translate(36,26)">     <!-- Outer tooth silhouette -->     <path class="mark" d="M118 20       C88 6, 53 10, 32 34       C9 61, 10 100, 27 132       C39 155, 42 178, 44 210       C46 243, 56 266, 76 266       C93 266, 102 248, 109 224       C116 202, 124 191, 136 191       C148 191, 156 202, 163 224       C170 248, 179 266, 196 266       C216 266, 226 243, 228 210       C230 178, 233 155, 245 132       C262 100, 263 61, 240 34       C219 10, 184 6, 154 20       C142 26, 130 26, 118 20 Z"/>      <!-- Inner C integrated into the tooth -->     <path class="mark" d="M194 84       C177 74, 156 68, 133 68       C74 68, 36 110, 36 165       C36 220, 74 262, 133 262       C156 262, 177 256, 194 246"/>      <!-- Small lower curve to give identity -->     <path class="mark" d="M118 219       C103 214, 90 201, 90 184       C90 166, 102 151, 120 147       C137 144, 151 154, 160 170"/>   </g>    <!-- Brand name -->   <text x="340" y="205" class="word">Dental C</text> </svg></span>
+    <span class="nav-tag">Brand</span>
+  </div>
+  <ul>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#cores">Cores</a></li>
+    <li><a href="#tipografia">Tipografia</a></li>
+    <li><a href="#componentes">Componentes</a></li>
+    <li><a href="#voz">Tom de Voz</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Manual de Identidade Visual</div>
+  <h1>A marca que<br>inspira <span>confiança</span></h1>
+  <p>Diretrizes visuais e de comunicação da Dental C. Use este manual para garantir consistência em todos os pontos de contato da marca.</p>
+
+  <div class="logo-showcase">
+    <div class="logo-variant dark">
+      <span style="display:flex;align-items:center;height:56px;padding:8px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Dental C logo">   <defs>     <style>       .mark { fill: none; stroke: #ffffff; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }       .word { fill: #ffffff; font-family: Arial, Helvetica, sans-serif; font-size: 132px; font-weight: 700; letter-spacing: -2px; }     </style>   </defs>    <!-- Tooth + C mark -->   <g transform="translate(36,26)">     <!-- Outer tooth silhouette -->     <path class="mark" d="M118 20       C88 6, 53 10, 32 34       C9 61, 10 100, 27 132       C39 155, 42 178, 44 210       C46 243, 56 266, 76 266       C93 266, 102 248, 109 224       C116 202, 124 191, 136 191       C148 191, 156 202, 163 224       C170 248, 179 266, 196 266       C216 266, 226 243, 228 210       C230 178, 233 155, 245 132       C262 100, 263 61, 240 34       C219 10, 184 6, 154 20       C142 26, 130 26, 118 20 Z"/>      <!-- Inner C integrated into the tooth -->     <path class="mark" d="M194 84       C177 74, 156 68, 133 68       C74 68, 36 110, 36 165       C36 220, 74 262, 133 262       C156 262, 177 256, 194 246"/>      <!-- Small lower curve to give identity -->     <path class="mark" d="M118 219       C103 214, 90 201, 90 184       C90 166, 102 151, 120 147       C137 144, 151 154, 160 170"/>   </g>    <!-- Brand name -->   <text x="340" y="205" class="word">Dental C</text> </svg></span>
+      <span class="logo-label">Versão escura</span>
+    </div>
+    <div class="logo-variant light">
+      <span style="display:flex;align-items:center;height:56px;padding:8px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Dental C logo">   <defs>     <style>       .mark { fill: none; stroke: #1B2A4A; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }       .word { fill: #1B2A4A; font-family: Arial, Helvetica, sans-serif; font-size: 132px; font-weight: 700; letter-spacing: -2px; }     </style>   </defs>    <!-- Tooth + C mark -->   <g transform="translate(36,26)">     <!-- Outer tooth silhouette -->     <path class="mark" d="M118 20       C88 6, 53 10, 32 34       C9 61, 10 100, 27 132       C39 155, 42 178, 44 210       C46 243, 56 266, 76 266       C93 266, 102 248, 109 224       C116 202, 124 191, 136 191       C148 191, 156 202, 163 224       C170 248, 179 266, 196 266       C216 266, 226 243, 228 210       C230 178, 233 155, 245 132       C262 100, 263 61, 240 34       C219 10, 184 6, 154 20       C142 26, 130 26, 118 20 Z"/>      <!-- Inner C integrated into the tooth -->     <path class="mark" d="M194 84       C177 74, 156 68, 133 68       C74 68, 36 110, 36 165       C36 220, 74 262, 133 262       C156 262, 177 256, 194 246"/>      <!-- Small lower curve to give identity -->     <path class="mark" d="M118 219       C103 214, 90 201, 90 184       C90 166, 102 151, 120 147       C137 144, 151 154, 160 170"/>   </g>    <!-- Brand name -->   <text x="340" y="205" class="word">Dental C</text> </svg></span>
+      <span class="logo-label">Versão clara</span>
+    </div>
+    <div class="logo-variant color">
+      <span style="display:flex;align-items:center;height:56px;padding:8px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Dental C logo">   <defs>     <style>       .mark { fill: none; stroke: #ffffff; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }       .word { fill: #ffffff; font-family: Arial, Helvetica, sans-serif; font-size: 132px; font-weight: 700; letter-spacing: -2px; }     </style>   </defs>    <!-- Tooth + C mark -->   <g transform="translate(36,26)">     <!-- Outer tooth silhouette -->     <path class="mark" d="M118 20       C88 6, 53 10, 32 34       C9 61, 10 100, 27 132       C39 155, 42 178, 44 210       C46 243, 56 266, 76 266       C93 266, 102 248, 109 224       C116 202, 124 191, 136 191       C148 191, 156 202, 163 224       C170 248, 179 266, 196 266       C216 266, 226 243, 228 210       C230 178, 233 155, 245 132       C262 100, 263 61, 240 34       C219 10, 184 6, 154 20       C142 26, 130 26, 118 20 Z"/>      <!-- Inner C integrated into the tooth -->     <path class="mark" d="M194 84       C177 74, 156 68, 133 68       C74 68, 36 110, 36 165       C36 220, 74 262, 133 262       C156 262, 177 256, 194 246"/>      <!-- Small lower curve to give identity -->     <path class="mark" d="M118 219       C103 214, 90 201, 90 184       C90 166, 102 151, 120 147       C137 144, 151 154, 160 170"/>   </g>    <!-- Brand name -->   <text x="340" y="205" class="word">Dental C</text> </svg></span>
+      <span class="logo-label">Versão colorida</span>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO -->
+<section id="logo">
+  <div class="section-tag">01 — Identidade</div>
+  <h2>Logo & Símbolo</h2>
+  <p class="section-desc">O símbolo da Dental C combina a silhueta de um dente com o sorriso — transmitindo cuidado, modernidade e confiança.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:40px;">
+    <div style="background:white;border:1px solid var(--gray-light);border-radius:12px;padding:32px;text-align:center;">
+      
+      <span style="display:flex;justify-content:center;height:80px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" role="img" aria-label="Dental C symbol">   <defs>     <style>       .mark { fill: none; stroke: #ffffff; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }     </style>   </defs>   <g transform="translate(36,26)">     <path class="mark" d="M118 20 C88 6, 53 10, 32 34 C9 61, 10 100, 27 132 C39 155, 42 178, 44 210 C46 243, 56 266, 76 266 C93 266, 102 248, 109 224 C116 202, 124 191, 136 191 C148 191, 156 202, 163 224 C170 248, 179 266, 196 266 C216 266, 226 243, 228 210 C230 178, 233 155, 245 132 C262 100, 263 61, 240 34 C219 10, 184 6, 154 20 C142 26, 130 26, 118 20 Z"/>     <path class="mark" d="M194 84 C177 74, 156 68, 133 68 C74 68, 36 110, 36 165 C36 220, 74 262, 133 262 C156 262, 177 256, 194 246"/>     <path class="mark" d="M118 219 C103 214, 90 201, 90 184 C90 166, 102 151, 120 147 C137 144, 151 154, 160 170"/>   </g> </svg></span>
+      <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">Símbolo</div>
+      <div style="font-size:11px;color:var(--text-secondary);">Uso standalone permitido</div>
+    </div>
+    <div style="background:white;border:1px solid var(--gray-light);border-radius:12px;padding:32px;text-align:center;">
+      <div style="margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:12px;">
+        
+      </div>
+      <span style="display:flex;justify-content:center;height:56px;margin-bottom:16px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Dental C logo">   <defs>     <style>       .mark { fill: none; stroke: #1B2A4A; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }       .word { fill: #1B2A4A; font-family: Arial, Helvetica, sans-serif; font-size: 132px; font-weight: 700; letter-spacing: -2px; }     </style>   </defs>    <!-- Tooth + C mark -->   <g transform="translate(36,26)">     <!-- Outer tooth silhouette -->     <path class="mark" d="M118 20       C88 6, 53 10, 32 34       C9 61, 10 100, 27 132       C39 155, 42 178, 44 210       C46 243, 56 266, 76 266       C93 266, 102 248, 109 224       C116 202, 124 191, 136 191       C148 191, 156 202, 163 224       C170 248, 179 266, 196 266       C216 266, 226 243, 228 210       C230 178, 233 155, 245 132       C262 100, 263 61, 240 34       C219 10, 184 6, 154 20       C142 26, 130 26, 118 20 Z"/>      <!-- Inner C integrated into the tooth -->     <path class="mark" d="M194 84       C177 74, 156 68, 133 68       C74 68, 36 110, 36 165       C36 220, 74 262, 133 262       C156 262, 177 256, 194 246"/>      <!-- Small lower curve to give identity -->     <path class="mark" d="M118 219       C103 214, 90 201, 90 184       C90 166, 102 151, 120 147       C137 144, 151 154, 160 170"/>   </g>    <!-- Brand name -->   <text x="340" y="205" class="word">Dental C</text> </svg></span>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">Logo horizontal</div>
+      <div style="font-size:11px;color:var(--text-secondary);">Uso principal</div>
+    </div>
+    <div style="background:white;border:1px solid var(--gray-light);border-radius:12px;padding:32px;text-align:center;">
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">
+          
+      </div>
+      <span style="display:flex;justify-content:center;height:56px;margin-bottom:16px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Dental C logo">   <defs>     <style>       .mark { fill: none; stroke: #1B2A4A; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }       .word { fill: #1B2A4A; font-family: Arial, Helvetica, sans-serif; font-size: 132px; font-weight: 700; letter-spacing: -2px; }     </style>   </defs>    <!-- Tooth + C mark -->   <g transform="translate(36,26)">     <!-- Outer tooth silhouette -->     <path class="mark" d="M118 20       C88 6, 53 10, 32 34       C9 61, 10 100, 27 132       C39 155, 42 178, 44 210       C46 243, 56 266, 76 266       C93 266, 102 248, 109 224       C116 202, 124 191, 136 191       C148 191, 156 202, 163 224       C170 248, 179 266, 196 266       C216 266, 226 243, 228 210       C230 178, 233 155, 245 132       C262 100, 263 61, 240 34       C219 10, 184 6, 154 20       C142 26, 130 26, 118 20 Z"/>      <!-- Inner C integrated into the tooth -->     <path class="mark" d="M194 84       C177 74, 156 68, 133 68       C74 68, 36 110, 36 165       C36 220, 74 262, 133 262       C156 262, 177 256, 194 246"/>      <!-- Small lower curve to give identity -->     <path class="mark" d="M118 219       C103 214, 90 201, 90 184       C90 166, 102 151, 120 147       C137 144, 151 154, 160 170"/>   </g>    <!-- Brand name -->   <text x="340" y="205" class="word">Dental C</text> </svg></span>
+      <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">Logo empilhado</div>
+      <div style="font-size:11px;color:var(--text-secondary);">Uso em espaços quadrados</div>
+    </div>
+  </div>
+
+  <!-- Área de proteção -->
+  <div style="background:#EEF3FB;border-radius:12px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div>
+      <div style="font-size:12px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Área de proteção</div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;">Mantenha sempre uma área mínima de proteção ao redor do logo equivalente à altura da letra "C" do símbolo. Nenhum elemento pode invadir essa área.</p>
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Tamanho mínimo</div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;">Digital: 80px de altura. Impresso: 15mm de altura. Abaixo desses valores, usar apenas o símbolo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CORES -->
+<section id="cores">
+  <div class="section-tag">02 — Cores</div>
+  <h2>Paleta de Cores</h2>
+  <p class="section-desc">A paleta transmite confiança, limpeza e modernidade. Azul-marinho como âncora de autoridade, azul elétrico como ação, mint como diferencial humano.</p>
+
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#1B2A4A;"></div>
+      <div class="color-info">
+        <div class="color-name">Navy</div>
+        <div class="color-hex">#1B2A4A</div>
+        <div class="color-role">Primária</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#2E6FD9;"></div>
+      <div class="color-info">
+        <div class="color-name">Blue</div>
+        <div class="color-hex">#2E6FD9</div>
+        <div class="color-role">Ação / CTA</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#3ECFB2;"></div>
+      <div class="color-info">
+        <div class="color-name">Mint</div>
+        <div class="color-hex">#3ECFB2</div>
+        <div class="color-role">Acento</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#F7F9FC;border:1px solid #E8EDF5;"></div>
+      <div class="color-info">
+        <div class="color-name">Off White</div>
+        <div class="color-hex">#F7F9FC</div>
+        <div class="color-role">Background</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#8A9AB5;"></div>
+      <div class="color-info">
+        <div class="color-name">Gray</div>
+        <div class="color-hex">#8A9AB5</div>
+        <div class="color-role">Secundária</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;background:white;border:1px solid var(--gray-light);border-radius:12px;overflow:hidden;">
+    <div style="padding:20px 24px;border-bottom:1px solid var(--gray-light);">
+      <div style="font-size:12px;font-weight:700;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;">Combinações aprovadas</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;">
+      <div style="padding:24px;border-right:1px solid var(--gray-light);display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+        <div style="background:#1B2A4A;color:white;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;">Navy + White</div>
+        <div style="font-size:11px;color:var(--text-secondary);">Fundo navy, texto branco</div>
+      </div>
+      <div style="padding:24px;border-right:1px solid var(--gray-light);display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+        <div style="background:#2E6FD9;color:white;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;">Blue + White</div>
+        <div style="font-size:11px;color:var(--text-secondary);">Botões e CTAs primários</div>
+      </div>
+      <div style="padding:24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+        <div style="background:#3ECFB2;color:#1B2A4A;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;">Mint + Navy</div>
+        <div style="font-size:11px;color:var(--text-secondary);">Destaques e badges</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIPOGRAFIA -->
+<section id="tipografia">
+  <div class="section-tag">03 — Tipografia</div>
+  <h2>Tipografia</h2>
+  <p class="section-desc">Helvetica Neue como fonte principal — moderna, limpa e universal. Inter como alternativa digital gratuita e totalmente compatível.</p>
+
+  <div class="type-grid">
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-label">Display</div>
+        <div class="type-spec">56px / 800 / -1.5px</div>
+      </div>
+      <div class="type-sample" style="font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.1;">Seu sorriso<br>começa aqui.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-label">H1</div>
+        <div class="type-spec">36px / 800 / -0.8px</div>
+      </div>
+      <div class="type-sample" style="font-size:32px;font-weight:800;letter-spacing:-0.5px;">Atendimento humanizado</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-label">H2</div>
+        <div class="type-spec">24px / 700 / -0.3px</div>
+      </div>
+      <div class="type-sample" style="font-size:24px;font-weight:700;letter-spacing:-0.3px;">Parcelamento em até 18x sem juros</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-label">Body</div>
+        <div class="type-spec">16px / 400 / 1.7 lh</div>
+      </div>
+      <div class="type-sample" style="font-size:16px;font-weight:400;line-height:1.7;color:var(--text-secondary);">Na Dental C, cada paciente é atendido pelo mesmo dentista sempre. Sem julgamentos, sem surpresas no preço. Seu sorriso merece cuidado de verdade.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-label">Caption</div>
+        <div class="type-spec">12px / 600 / 1.5px ls</div>
+      </div>
+      <div class="type-sample" style="font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);">Agende sua avaliação gratuita</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPONENTES -->
+<section id="componentes">
+  <div class="section-tag">04 — Componentes</div>
+  <h2>Componentes UI</h2>
+  <p class="section-desc">Elementos de interface padronizados para uso em site, landing pages e materiais digitais da Dental C.</p>
+
+  <div class="comp-grid">
+    <!-- Botões -->
+    <div class="comp-card">
+      <div class="comp-title">Botões</div>
+      <div class="btn-group">
+        <button class="btn btn-primary">Agendar consulta</button>
+        <button class="btn btn-secondary">Saiba mais</button>
+        <button class="btn btn-mint">Avaliação grátis</button>
+        <button class="btn btn-ghost">Ver serviços</button>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="comp-card">
+      <div class="comp-title">Badges & Tags</div>
+      <div class="badge-group">
+        <span class="badge badge-blue">Clareamento</span>
+        <span class="badge badge-mint">Ortodontia</span>
+        <span class="badge badge-orange">Urgência</span>
+        <span class="badge badge-blue">Implantes</span>
+        <span class="badge badge-mint">Avaliação grátis</span>
+        <span class="badge badge-orange">18x sem juros</span>
+      </div>
+    </div>
+
+    <!-- Inputs -->
+    <div class="comp-card">
+      <div class="comp-title">Formulários</div>
+      <label class="input-label">Nome completo</label>
+      <input class="input-demo" type="text" placeholder="Mariana Souza">
+      <label class="input-label">Tratamento de interesse</label>
+      <input class="input-demo" type="text" placeholder="Clareamento dental">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px;">Agendar avaliação gratuita</button>
+    </div>
+
+    <!-- Alertas -->
+    <div class="comp-card">
+      <div class="comp-title">Alertas & Notificações</div>
+      <div class="alert alert-info">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink:0;margin-top:1px;"><circle cx="8" cy="8" r="7" fill-opacity="0.2"/><path d="M8 7v4M8 5.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Sua consulta foi confirmada para terça-feira às 14h.
+      </div>
+      <div class="alert alert-success">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink:0;margin-top:1px;"><circle cx="8" cy="8" r="7" fill-opacity="0.2"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        Avaliação concluída. Relatório enviado por WhatsApp.
+      </div>
+      <div class="alert alert-warn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink:0;margin-top:1px;"><circle cx="8" cy="8" r="7" fill-opacity="0.2"/><path d="M8 5v4M8 10.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Lembrete: sua consulta é amanhã às 10h.
+      </div>
+    </div>
+
+    <!-- Card paciente -->
+    <div class="comp-card">
+      <div class="comp-title">Card de Paciente</div>
+      <div class="ui-card">
+        <div class="ui-card-header">
+          <div class="avatar">MS</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;">Mariana Souza</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Paciente desde Jan 2024</div>
+          </div>
+          <span class="badge badge-mint" style="margin-left:auto;">Ativo</span>
+        </div>
+        <div class="ui-card-body" style="display:grid;gap:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;">
+            <span style="color:var(--text-secondary);">Tratamento</span>
+            <span style="font-weight:600;">Clareamento + Ortodontia</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;">
+            <span style="color:var(--text-secondary);">Próxima consulta</span>
+            <span style="font-weight:600;">12 Abr, 14:00</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;">
+            <span style="color:var(--text-secondary);">Dentista</span>
+            <span style="font-weight:600;">Dra. Ana Lima</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Espaçamento -->
+    <div class="comp-card">
+      <div class="comp-title">Espaçamento</div>
+      <div class="spacing-grid">
+        <div class="spacing-item"><div class="spacing-bar" style="width:4px;height:4px;"></div><div class="spacing-token">xs</div><div class="spacing-px">4px</div></div>
+        <div class="spacing-item"><div class="spacing-bar" style="width:8px;height:8px;"></div><div class="spacing-token">sm</div><div class="spacing-px">8px</div></div>
+        <div class="spacing-item"><div class="spacing-bar" style="width:16px;height:16px;"></div><div class="spacing-token">md</div><div class="spacing-px">16px</div></div>
+        <div class="spacing-item"><div class="spacing-bar" style="width:24px;height:24px;"></div><div class="spacing-token">lg</div><div class="spacing-px">24px</div></div>
+        <div class="spacing-item"><div class="spacing-bar" style="width:32px;height:32px;"></div><div class="spacing-token">xl</div><div class="spacing-px">32px</div></div>
+        <div class="spacing-item"><div class="spacing-bar" style="width:40px;height:40px;"></div><div class="spacing-token">2xl</div><div class="spacing-px">48px</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VOZ -->
+<section id="voz">
+  <div class="section-tag">05 — Tom de Voz</div>
+  <h2>Tom de Voz</h2>
+  <p class="section-desc">A Dental C fala como um profissional de confiança que também é humano. Acolhedor, direto, sem jargão técnico desnecessário.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:32px;">
+    <div style="background:white;border:1px solid var(--gray-light);border-radius:12px;padding:24px;text-align:center;">
+      <div style="font-size:28px;margin-bottom:12px;">🤝</div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:8px;">Acolhedor</div>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">Faz o paciente sentir que está em boas mãos desde o primeiro contato.</div>
+    </div>
+    <div style="background:white;border:1px solid var(--gray-light);border-radius:12px;padding:24px;text-align:center;">
+      <div style="font-size:28px;margin-bottom:12px;">✅</div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:8px;">Direto</div>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">Comunicação clara, sem rodeios. O paciente sabe exatamente o que esperar.</div>
+    </div>
+    <div style="background:white;border:1px solid var(--gray-light);border-radius:12px;padding:24px;text-align:center;">
+      <div style="font-size:28px;margin-bottom:12px;">💡</div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:8px;">Confiante</div>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">Fala com autoridade técnica sem intimidar ou usar jargão excessivo.</div>
+    </div>
+  </div>
+
+  <div class="voice-grid">
+    <div class="voice-card voice-yes">
+      <div class="voice-tag">Fale assim</div>
+      <div class="voice-item"><span>✓</span> "Aqui você sempre é atendido pelo mesmo dentista."</div>
+      <div class="voice-item"><span>✓</span> "Avaliação gratuita, sem compromisso."</div>
+      <div class="voice-item"><span>✓</span> "Parcelamos em até 18x para você não adiar o seu sorriso."</div>
+      <div class="voice-item"><span>✓</span> "Entendemos o medo. Por isso explicamos cada etapa."</div>
+      <div class="voice-item"><span>✓</span> "Agende pelo WhatsApp agora — respondemos em até 5 minutos."</div>
+    </div>
+    <div class="voice-card voice-no">
+      <div class="voice-tag">Evite assim</div>
+      <div class="voice-item"><span>✗</span> "Excelência em odontologia de ponta com tecnologia avançada."</div>
+      <div class="voice-item"><span>✗</span> "O melhor preço da cidade garantido!"</div>
+      <div class="voice-item"><span>✗</span> "Procedimentos de alta complexidade e baixa invasividade."</div>
+      <div class="voice-item"><span>✗</span> "Não perca essa oportunidade IMPERDÍVEL!!!"</div>
+      <div class="voice-item"><span>✗</span> "Somos os melhores de Uberlândia."</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOTOGRAFIA -->
+<section id="foto">
+  <div class="section-tag">06 — Fotografia</div>
+  <h2>Diretrizes de Fotografia</h2>
+  <p class="section-desc">Imagens autênticas, com luz natural, que mostram pessoas reais em ambientes limpos e acolhedores. Sem fotos de banco de dados com poses forçadas.</p>
+
+  <div class="photo-grid">
+    <div class="photo-card" style="background:linear-gradient(135deg, #EEF3FB 0%, #B5D4F4 100%);">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin-bottom:8px;">
+            <circle cx="24" cy="18" r="8" stroke="#2E6FD9" stroke-width="2"/>
+            <path d="M8 40C8 40 10 30 24 30C38 30 40 40 40 40" stroke="#2E6FD9" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div style="font-size:13px;font-weight:700;color:#2E6FD9;">Paciente sorrindo</div>
+        </div>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Autenticidade</span></div>
+    </div>
+    <div class="photo-card" style="background:linear-gradient(135deg, #E0FAF5 0%, #3ECFB2 100%);">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin-bottom:8px;">
+            <rect x="8" y="16" width="32" height="20" rx="6" stroke="#0F6E56" stroke-width="2"/>
+            <path d="M16 26C16 26 18 22 24 22C30 22 32 26 32 26" stroke="#0F6E56" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 22C20 22 20 19 24 19C28 19 28 22 28 22" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div style="font-size:13px;font-weight:700;color:#0F6E56;">Ambiente clínico</div>
+        </div>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Limpeza e modernidade</span></div>
+    </div>
+    <div class="photo-card" style="background:linear-gradient(135deg, #F7F9FC 0%, #E8EDF5 100%);">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin-bottom:8px;">
+            <circle cx="20" cy="20" r="8" stroke="#5A6B8A" stroke-width="2"/>
+            <circle cx="32" cy="26" r="6" stroke="#5A6B8A" stroke-width="2"/>
+            <path d="M12 38C12 38 14 32 20 32" stroke="#5A6B8A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28 36C28 36 29 32 32 32C35 32 36 36 36 36" stroke="#5A6B8A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div style="font-size:13px;font-weight:700;color:#5A6B8A;">Equipe</div>
+        </div>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Time humanizado</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+    <div style="background:#E0FAF5;border-radius:10px;padding:20px;">
+      <div style="font-size:11px;font-weight:800;color:#0F5744;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Use</div>
+      <div style="font-size:13px;color:#0F5744;line-height:1.8;">
+        Luz natural ou estúdio suave<br>
+        Sorrisos autênticos, não posados<br>
+        Ambientes limpos com profundidade<br>
+        Diversidade de pacientes (25–55 anos)<br>
+        Formato 4:3 ou 16:9 para digital
+      </div>
+    </div>
+    <div style="background:#FEE2E2;border-radius:10px;padding:20px;">
+      <div style="font-size:11px;font-weight:800;color:#991B1B;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Evite</div>
+      <div style="font-size:13px;color:#991B1B;line-height:1.8;">
+        Filtros excessivos ou saturados<br>
+        Imagens genéricas de banco de dados<br>
+        Poses forçadas ou pouco naturais<br>
+        Fotos de procedimentos gráficos<br>
+        Logotipos de concorrentes visíveis
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- APLICAÇÕES -->
+<section>
+  <div class="section-tag">07 — Aplicações</div>
+  <h2>Aplicações da Marca</h2>
+  <p class="section-desc">Exemplos de como a identidade visual da Dental C se manifesta nos principais pontos de contato com o paciente.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <!-- Cartão de visita -->
+    <div style="background:white;border:1px solid var(--gray-light);border-radius:12px;padding:24px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">Cartão de visita</div>
+      <div style="background:var(--navy);border-radius:12px;padding:24px;color:white;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+          
+        </div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px;">Dra. Ana Lima</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:16px;">CRO-MG 12345 • Clínica Geral & Estética</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);line-height:1.8;">
+          (34) 9 9999-0000<br>
+          @dentalc.udi<br>
+          dentalc.com.br
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div style="background:white;border:1px solid var(--gray-light);border-radius:12px;padding:24px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">Script WhatsApp</div>
+      <div style="background:#F0F2F5;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">
+        <div style="background:white;border-radius:0 10px 10px 10px;padding:12px 14px;max-width:85%;box-shadow:0 1px 2px rgba(0,0,0,0.1);">
+          <div style="font-size:13px;line-height:1.5;color:var(--text);">Olá! 😊 Sou a <strong>Ana</strong>, da <strong>Dental C</strong>. Vi que você tem interesse em cuidar do seu sorriso. Posso te ajudar?</div>
+          <div style="font-size:10px;color:#8A9AB5;margin-top:6px;">Dental C • agora</div>
+        </div>
+        <div style="background:#DCF8C6;border-radius:10px 0 10px 10px;padding:12px 14px;max-width:85%;align-self:flex-end;box-shadow:0 1px 2px rgba(0,0,0,0.1);">
+          <div style="font-size:13px;line-height:1.5;color:var(--text);">Oi! Tenho interesse em clareamento. Quanto custa?</div>
+          <div style="font-size:10px;color:#8A9AB5;margin-top:6px;">você • agora</div>
+        </div>
+        <div style="background:white;border-radius:0 10px 10px 10px;padding:12px 14px;max-width:85%;box-shadow:0 1px 2px rgba(0,0,0,0.1);">
+          <div style="font-size:13px;line-height:1.5;color:var(--text);">Que ótimo! O clareamento começa a partir de R$350, parcelamos em até 18x. 🦷 Mas o valor exato depende de uma avaliação — e a avaliação é <strong>gratuita!</strong> Quando você pode vir?</div>
+          <div style="font-size:10px;color:#8A9AB5;margin-top:6px;">Dental C • agora</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Dental C</strong> — Manual de Identidade Visual<br>
+  <span style="margin-top:8px;display:block;">Versão 1.0 • Uberlândia, MG • 2025</span>
+</footer>
+
+</body>
+</html>

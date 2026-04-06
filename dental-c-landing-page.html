@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental C — Avaliação Gratuita em Uberlândia</title>
+<meta name="description" content="Clínica odontológica em Uberlândia com atendimento humanizado, parcelamento em até 18x e avaliação gratuita. Clareamento, aparelho e implante.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1B2A4A;--blue:#2E6FD9;--mint:#3ECFB2;
+  --white:#fff;--off:#F7F9FC;--gray:#8A9AB5;--light:#E8EDF5;
+  --text:#1B2A4A;--text2:#5A6B8A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--white);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{background:white;border-bottom:1px solid var(--light);padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 20px rgba(27,42,74,.06)}
+.nav-logo{display:flex;align-items:center;height:36px}
+.nav-logo svg{height:100%;width:auto}
+.nav-cta{background:var(--blue);color:white;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:#1e5bc4}
+
+/* HERO */
+.hero{background:var(--navy);min-height:92vh;display:flex;align-items:center;padding:80px 48px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(46,111,217,.15) 0%,transparent 60%)}
+.hero-content{max-width:600px;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(62,207,178,.15);border:1px solid rgba(62,207,178,.3);border-radius:100px;padding:6px 16px;margin-bottom:28px}
+.hero-tag span{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{color:white;font-size:54px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:20px}
+.hero h1 em{color:var(--mint);font-style:normal}
+.hero p{color:rgba(255,255,255,.65);font-size:18px;line-height:1.65;margin-bottom:40px;max-width:480px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:8px 16px;color:white;font-size:13px;font-weight:500}
+.badge-icon{width:18px;height:18px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.hero-form{background:white;border-radius:16px;padding:32px;max-width:380px;box-shadow:0 24px 80px rgba(0,0,0,.25)}
+.hero-form h3{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.hero-form p{font-size:14px;color:var(--text2);margin-bottom:20px}
+.form-group{margin-bottom:14px}
+.form-label{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;display:block}
+.form-input{width:100%;padding:12px 16px;border:1.5px solid var(--light);border-radius:8px;font-size:14px;color:var(--text);outline:none;transition:border .2s;font-family:inherit}
+.form-input:focus{border-color:var(--blue)}
+.form-select{width:100%;padding:12px 16px;border:1.5px solid var(--light);border-radius:8px;font-size:14px;color:var(--text);outline:none;background:white;cursor:pointer;font-family:inherit}
+.form-btn{width:100%;padding:14px;background:var(--mint);color:var(--navy);font-size:15px;font-weight:800;border:none;border-radius:10px;cursor:pointer;transition:background .2s;margin-top:4px}
+.form-btn:hover{background:#2db99d}
+.form-privacy{font-size:11px;color:var(--gray);text-align:center;margin-top:10px}
+
+.hero-flex{display:flex;gap:64px;align-items:center;width:100%;max-width:1100px;margin:0 auto}
+
+/* SOCIAL PROOF */
+.proof{background:var(--off);padding:32px 48px;border-bottom:1px solid var(--light)}
+.proof-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.proof-item{text-align:center}
+.proof-num{font-size:32px;font-weight:800;color:var(--navy);letter-spacing:-1px}
+.proof-label{font-size:13px;color:var(--text2)}
+.proof-divider{width:1px;height:40px;background:var(--light)}
+.stars{color:#F59E0B;font-size:18px;letter-spacing:2px}
+
+/* COMO FUNCIONA */
+.section{padding:88px 48px}
+.section-inner{max-width:900px;margin:0 auto}
+.section-tag{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:38px;font-weight:800;letter-spacing:-0.8px;margin-bottom:12px}
+.section-desc{color:var(--text2);font-size:17px;max-width:520px;margin-bottom:56px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step{background:var(--off);border-radius:16px;padding:32px;position:relative}
+.step-num{width:44px;height:44px;border-radius:12px;background:var(--blue);color:white;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.step h4{font-size:18px;font-weight:700;margin-bottom:8px}
+.step p{font-size:15px;color:var(--text2);line-height:1.6}
+
+/* SERVIÇOS */
+.services-bg{background:var(--navy);padding:88px 48px}
+.services-inner{max-width:900px;margin:0 auto}
+.services-inner h2{color:white}
+.services-inner .section-desc{color:rgba(255,255,255,.55)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:28px 24px;transition:background .2s}
+.service-card:hover{background:rgba(255,255,255,.1)}
+.service-icon{font-size:28px;margin-bottom:16px}
+.service-card h4{color:white;font-size:17px;font-weight:700;margin-bottom:8px}
+.service-card p{color:rgba(255,255,255,.55);font-size:14px;line-height:1.6}
+.service-price{color:var(--mint);font-size:13px;font-weight:700;margin-top:12px}
+
+/* DEPOIMENTOS */
+.testimonials{padding:88px 48px;background:var(--off)}
+.testimonials-inner{max-width:900px;margin:0 auto}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.test-card{background:white;border:1px solid var(--light);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.test-stars{color:#F59E0B;font-size:14px;letter-spacing:1px}
+.test-text{font-size:15px;color:var(--text);line-height:1.65;flex:1}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.test-name{font-size:14px;font-weight:700}
+.test-detail{font-size:12px;color:var(--gray)}
+
+/* FAQ */
+.faq{padding:88px 48px}
+.faq-inner{max-width:700px;margin:0 auto}
+.faq-list{display:flex;flex-direction:column;gap:12px}
+.faq-item{background:white;border:1px solid var(--light);border-radius:12px;overflow:hidden}
+.faq-q{padding:20px 24px;font-size:15px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-a{padding:0 24px 20px;font-size:15px;color:var(--text2);line-height:1.7}
+
+/* CTA FINAL */
+.cta-final{background:var(--blue);padding:88px 48px;text-align:center}
+.cta-final h2{color:white;font-size:42px;font-weight:800;letter-spacing:-1px;margin-bottom:16px}
+.cta-final p{color:rgba(255,255,255,.7);font-size:18px;margin-bottom:36px}
+.cta-btn-large{display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:var(--navy);font-size:17px;font-weight:800;padding:18px 44px;border-radius:12px;text-decoration:none;transition:background .2s}
+.cta-btn-large:hover{background:#2db99d}
+.cta-sub{color:rgba(255,255,255,.5);font-size:14px;margin-top:20px}
+
+/* FOOTER */
+footer{background:var(--navy);padding:48px;display:flex;flex-direction:column;align-items:center;gap:16px}
+footer svg{height:28px;width:auto}
+.footer-links{display:flex;gap:28px}
+.footer-links a{color:rgba(255,255,255,.45);font-size:13px;text-decoration:none}
+.footer-bottom{color:rgba(255,255,255,.3);font-size:12px;text-align:center}
+
+/* WHATSAPP FIXED */
+.wa-btn{position:fixed;bottom:28px;right:28px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.4);z-index:200;text-decoration:none;transition:transform .2s}
+.wa-btn:hover{transform:scale(1.1)}
+.wa-btn svg{width:32px;height:32px}
+
+@media(max-width:768px){
+  .hero-flex{flex-direction:column;gap:40px}
+  .hero h1{font-size:38px}
+  .hero-form{max-width:100%}
+  .steps,.services-grid,.test-grid{grid-template-columns:1fr}
+  .proof-divider{display:none}
+  section,.section,.hero,.services-bg,.testimonials,.faq,.cta-final{padding:60px 24px}
+  nav{padding:0 24px}
+  .proof{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/553499999999?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20agendar%20minha%20avaliação%20gratuita!" class="wa-btn" target="_blank">
+  <svg viewBox="0 0 32 32" fill="none">
+    <path d="M16 2C8.268 2 2 8.268 2 16c0 2.4.632 4.65 1.737 6.594L2 30l7.648-2.002A13.937 13.937 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="white"/>
+    <path d="M22.5 19.5c-.333.95-1.667 1.733-2.75 1.967-.717.15-1.65.267-4.8-1.033C11.4 18.8 9.2 15.4 9.033 15.167c-.167-.233-1.367-1.833-1.367-3.5S8.617 9.45 9.1 8.967c.4-.4.85-.5 1.133-.5.283 0 .567 0 .817.017.267.017.617-.1.967.733.35.85 1.183 2.917 1.283 3.133.1.217.167.467.033.75-.133.283-.2.467-.4.717-.2.25-.417.55-.6.733-.2.2-.4.417-.183.817.217.4.967 1.6 2.083 2.583 1.433 1.283 2.65 1.683 3.05 1.883.4.2.633.167.867-.1.233-.267 1-.983 1.267-1.05.267-.067.567.1 1.2.367s1.35.617 1.567.717c.217.1.367.15.417.233.05.433-.183 1.317-.55 1.8z" fill="#25D366"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg" style="height:36px">
+      <defs><style>.mk{fill:none;stroke:#1B2A4A;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}.wd{fill:#1B2A4A;font-family:Arial,sans-serif;font-size:132px;font-weight:700;letter-spacing:-2px}</style></defs>
+      <g transform="translate(36,26)">
+        <path class="mk" d="M118 20 C88 6,53 10,32 34 C9 61,10 100,27 132 C39 155,42 178,44 210 C46 243,56 266,76 266 C93 266,102 248,109 224 C116 202,124 191,136 191 C148 191,156 202,163 224 C170 248,179 266,196 266 C216 266,226 243,228 210 C230 178,233 155,245 132 C262 100,263 61,240 34 C219 10,184 6,154 20 C142 26,130 26,118 20 Z"/>
+        <path class="mk" d="M194 84 C177 74,156 68,133 68 C74 68,36 110,36 165 C36 220,74 262,133 262 C156 262,177 256,194 246"/>
+        <path class="mk" d="M118 219 C103 214,90 201,90 184 C90 166,102 151,120 147 C137 144,151 154,160 170"/>
+      </g>
+      <text x="340" y="205" class="wd">Dental C</text>
+    </svg>
+  </div>
+  <a href="#agendar" class="nav-cta">Agendar avaliação grátis</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="agendar">
+  <div class="hero-flex">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <div style="width:8px;height:8px;background:var(--mint);border-radius:50%"></div>
+        <span>Uberlândia, MG</span>
+      </div>
+      <h1>O sorriso que você sempre quis, com o cuidado que você <em>merece.</em></h1>
+      <p>Atendimento humanizado, mesmo dentista sempre e parcelamento em até 18x. Sem medo. Sem surpresa no preço.</p>
+      <div class="hero-badges">
+        <div class="badge"><div class="badge-icon">✓</div>Avaliação gratuita</div>
+        <div class="badge"><div class="badge-icon">✓</div>Parcelamento 18x</div>
+        <div class="badge"><div class="badge-icon">✓</div>Mesmo dentista sempre</div>
+        <div class="badge"><div class="badge-icon">✓</div>Atende sábados</div>
+      </div>
+    </div>
+
+    <div class="hero-form">
+      <h3>Agende sua avaliação gratuita</h3>
+      <p>30 minutos. Sem compromisso. Sem custo.</p>
+      <div class="form-group">
+        <label class="form-label">Seu nome</label>
+        <input class="form-input" type="text" placeholder="Maria Silva">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Seu WhatsApp</label>
+        <input class="form-input" type="tel" placeholder="(34) 9 9999-9999">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tratamento de interesse</label>
+        <select class="form-select">
+          <option value="">Selecione...</option>
+          <option>Clareamento dental</option>
+          <option>Aparelho invisível</option>
+          <option>Implante dental</option>
+          <option>Consulta de rotina</option>
+          <option>Urgência / Dor</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <button class="form-btn">Quero minha avaliação gratuita 🦷</button>
+      <p class="form-privacy">Seus dados são protegidos. Não enviamos spam.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROVA SOCIAL -->
+<div class="proof">
+  <div class="proof-inner">
+    <div class="proof-item">
+      <div class="stars">★★★★★</div>
+      <div class="proof-num">4.9</div>
+      <div class="proof-label">no Google</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <div class="proof-num">+800</div>
+      <div class="proof-label">pacientes atendidos</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <div class="proof-num">18x</div>
+      <div class="proof-label">parcelamento sem juros</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <div class="proof-num">5 min</div>
+      <div class="proof-label">tempo de resposta</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<div class="section">
+  <div class="section-inner">
+    <div class="section-tag">Como funciona</div>
+    <h2>Do primeiro contato ao seu sorriso novo</h2>
+    <p class="section-desc">Três passos simples. Sem burocracia, sem surpresa.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Agende pelo WhatsApp</h4>
+        <p>Manda uma mensagem e a gente responde em até 5 minutos. Escolha o dia e horário que funciona para você — inclusive sábados.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Venha para a avaliação grátis</h4>
+        <p>30 minutos com a dentista para entender o que seu sorriso precisa. Sem custo, sem compromisso, sem pressão.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Receba seu plano de tratamento</h4>
+        <p>Orçamento claro, parcelado em até 18x e com o mesmo profissional em todas as consultas. Você decide com calma.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<div class="services-bg">
+  <div class="services-inner">
+    <div class="section-tag" style="color:var(--mint)">Serviços</div>
+    <h2>Tudo que seu sorriso precisa</h2>
+    <p class="section-desc">Especialidades disponíveis na Dental C — tudo em um só lugar.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h4>Clareamento Dental</h4>
+        <p>Clareamento a laser ou caseiro com moldeira personalizada. Resultado em até 2 semanas.</p>
+        <div class="service-price">A partir de R$350 • Parcelamos em 12x</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">😁</div>
+        <h4>Aparelho Invisível</h4>
+        <p>Alinhadores transparentes que ninguém percebe. Remova para comer e escovar normalmente.</p>
+        <div class="service-price">Consulte valores • Parcelamos em 18x</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🦷</div>
+        <h4>Implante Dental</h4>
+        <p>Substitua dentes perdidos com implantes de titânio de alta durabilidade e acabamento natural.</p>
+        <div class="service-price">Consulte valores • Parcelamos em 18x</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💎</div>
+        <h4>Facetas e Lentes</h4>
+        <p>Transforme o formato, cor e tamanho dos dentes com facetas de porcelana ultrafinas.</p>
+        <div class="service-price">Consulte valores • Parcelamos em 18x</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏥</div>
+        <h4>Consulta de Rotina</h4>
+        <p>Limpeza, avaliação e raio-x. Prevenção é o melhor tratamento — e o mais barato.</p>
+        <div class="service-price">Consulte valores</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚨</div>
+        <h4>Urgências</h4>
+        <p>Dor de dente não espera. Atendemos urgências com agilidade e encaixamos você na agenda.</p>
+        <div class="service-price">Atendimento rápido • Consulte</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPOIMENTOS -->
+<div class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-tag">Depoimentos</div>
+    <h2>Quem já veio conta</h2>
+    <p class="section-desc" style="margin-bottom:40px">Mais de 800 pacientes atendidos em Uberlândia.</p>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Tinha medo de dentista há 10 anos. Fui com o coração na garganta e saí encantada. A Dra. explicou tudo antes de começar. Nunca me senti mais segura num consultório."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#EEF3FB;color:var(--blue)">MS</div>
+          <div>
+            <div class="test-name">Mariana S.</div>
+            <div class="test-detail">Clareamento + Consulta de rotina</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Fiz meu implante aqui e o resultado foi incrível. Parcelei em 18x e cabe no meu orçamento. O atendimento é muito humanizado — você se sente acolhido, não como mais um paciente."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#E0FAF5;color:#0F5744">RC</div>
+          <div>
+            <div class="test-name">Roberto C.</div>
+            <div class="test-detail">Implante dental</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Indiquei minha mãe, minha irmã e meu namorado. Todo mundo saiu feliz. O que mais gosto é que é sempre a mesma dentista — ela já me conhece, sabe meu histórico. Isso não tem preço."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#FEF3E6;color:#C05C0A">AL</div>
+          <div>
+            <div class="test-name">Ana L.</div>
+            <div class="test-detail">Aparelho invisível</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq">
+  <div class="faq-inner">
+    <div class="section-tag">Perguntas frequentes</div>
+    <h2>Ficou com dúvida?</h2>
+    <p class="section-desc" style="margin-bottom:36px">As perguntas que mais recebemos pelo WhatsApp.</p>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">A avaliação é realmente gratuita? <span style="font-size:18px;color:var(--gray)">+</span></div>
+        <div class="faq-a">Sim, 100% gratuita e sem compromisso. Você vem, a dentista avalia seu caso, te explica o que precisa e apresenta o orçamento. Você decide com calma se quer avançar ou não.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Como funciona o parcelamento? <span style="font-size:18px;color:var(--gray)">+</span></div>
+        <div class="faq-a">Parcelamos em até 18x sem juros no cartão de crédito. O valor exato de cada parcela depende do tratamento escolhido após a avaliação.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Tenho muito medo de dentista. Posso ir assim mesmo? <span style="font-size:18px;color:var(--gray)">+</span></div>
+        <div class="faq-a">Com certeza. A maioria dos nossos pacientes veio com medo na primeira vez. Nossa abordagem é explicar tudo antes de começar e nunca fazer nada sem o seu ok. Você dita o ritmo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Vocês atendem convênio? <span style="font-size:18px;color:var(--gray)">+</span></div>
+        <div class="faq-a">Consulte-nos pelo WhatsApp para verificar os convênios aceitos atualmente. Para pacientes particulares, oferecemos o parcelamento facilitado em até 18x.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Qual o horário de atendimento? <span style="font-size:18px;color:var(--gray)">+</span></div>
+        <div class="faq-a">Atendemos de segunda a sexta das 8h às 18h e aos sábados das 8h às 12h. Para urgências, entre em contato via WhatsApp.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <h2>Pronto para cuidar do seu sorriso?</h2>
+  <p>Avaliação gratuita, sem compromisso. A dentista te espera.</p>
+  <a href="https://wa.me/553499999999?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20agendar%20minha%20avaliação%20gratuita!" class="cta-btn-large" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.4.632 4.65 1.737 6.594L2 30l7.648-2.002A13.937 13.937 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="white" fill-opacity=".3"/><path d="M22.5 19.5c-.333.95-1.667 1.733-2.75 1.967-.717.15-1.65.267-4.8-1.033C11.4 18.8 9.2 15.4 9.033 15.167c-.167-.233-1.367-1.833-1.367-3.5S8.617 9.45 9.1 8.967c.4-.4.85-.5 1.133-.5.283 0 .567 0 .817.017.267.017.617-.1.967.733.35.85 1.183 2.917 1.283 3.133.1.217.167.467.033.75-.133.283-.2.467-.4.717-.2.25-.417.55-.6.733-.2.2-.4.417-.183.817.217.4.967 1.6 2.083 2.583 1.433 1.283 2.65 1.683 3.05 1.883.4.2.633.167.867-.1.233-.267 1-.983 1.267-1.05.267-.067.567.1 1.2.367s1.35.617 1.567.717c.217.1.367.15.417.233.05.433-.183 1.317-.55 1.8z" fill="white"/></svg>
+    Agendar pelo WhatsApp agora
+  </a>
+  <p class="cta-sub">Respondemos em até 5 minutos • Atendemos também aos sábados</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg">
+    <defs><style>.mk2{fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}.wd2{fill:#fff;font-family:Arial,sans-serif;font-size:132px;font-weight:700;letter-spacing:-2px}</style></defs>
+    <g transform="translate(36,26)">
+      <path class="mk2" d="M118 20 C88 6,53 10,32 34 C9 61,10 100,27 132 C39 155,42 178,44 210 C46 243,56 266,76 266 C93 266,102 248,109 224 C116 202,124 191,136 191 C148 191,156 202,163 224 C170 248,179 266,196 266 C216 266,226 243,228 210 C230 178,233 155,245 132 C262 100,263 61,240 34 C219 10,184 6,154 20 C142 26,130 26,118 20 Z"/>
+      <path class="mk2" d="M194 84 C177 74,156 68,133 68 C74 68,36 110,36 165 C36 220,74 262,133 262 C156 262,177 256,194 246"/>
+      <path class="mk2" d="M118 219 C103 214,90 201,90 184 C90 166,102 151,120 147 C137 144,151 154,160 170"/>
+    </g>
+    <text x="340" y="205" class="wd2">Dental C</text>
+  </svg>
+  <div class="footer-links">
+    <a href="#agendar">Agendar</a>
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">Google Maps</a>
+  </div>
+  <p class="footer-bottom">© 2025 Dental C — Uberlândia, MG<br>CNPJ: XX.XXX.XXX/0001-XX • CRO-MG: XXXXX</p>
+</footer>
+
+</body>
+</html>
