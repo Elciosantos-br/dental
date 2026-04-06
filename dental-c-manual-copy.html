@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental C — Manual de Copy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1B2A4A;--navy2:#243558;--blue:#2E6FD9;--mint:#3ECFB2;
+  --white:#fff;--off:#F7F9FC;--gray:#8A9AB5;--light:#E8EDF5;
+  --text:#1B2A4A;--text2:#5A6B8A;
+}
+body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--off);line-height:1.6}
+
+/* NAV */
+nav{background:var(--navy);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo svg{width:32px;height:32px}
+.nav-brand{color:white;font-size:16px;font-weight:700}
+.nav-tag{background:var(--mint);color:var(--navy);font-size:10px;font-weight:800;padding:3px 10px;border-radius:100px;letter-spacing:1px;text-transform:uppercase}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{color:rgba(255,255,255,0.6);font-size:13px;text-decoration:none;transition:color .2s}
+nav a:hover{color:white}
+
+/* HERO */
+.hero{background:var(--navy);padding:80px 48px 64px;text-align:center}
+.hero-tag{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.hero h1{color:white;font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:16px}
+.hero h1 em{color:var(--mint);font-style:normal}
+.hero p{color:rgba(255,255,255,0.55);font-size:17px;max-width:500px;margin:0 auto}
+
+/* SECTIONS */
+.container{max-width:1000px;margin:0 auto;padding:72px 48px}
+.section-tag{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:34px;font-weight:800;letter-spacing:-0.8px;margin-bottom:10px}
+.section-desc{color:var(--text2);font-size:16px;max-width:560px;margin-bottom:40px}
+.divider{height:1px;background:var(--light);margin:0 48px}
+
+/* CARDS */
+.card{background:white;border:1px solid var(--light);border-radius:14px;padding:28px 32px;margin-bottom:16px}
+.card-title{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--light)}
+.card p{font-size:15px;color:var(--text2);line-height:1.7}
+.card strong{color:var(--text);font-weight:700}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+
+/* HIGHLIGHT BOX */
+.highlight{background:var(--navy);border-radius:14px;padding:36px 40px;color:white;margin-bottom:16px}
+.highlight-tag{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.highlight h3{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px}
+.highlight p{color:rgba(255,255,255,0.7);font-size:15px;line-height:1.7}
+
+/* MINT BOX */
+.mint-box{background:#E0FAF5;border:1px solid #3ECFB2;border-radius:12px;padding:24px 28px;margin-bottom:12px}
+.mint-box .label{font-size:11px;font-weight:800;color:#0F5744;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.mint-box p,.mint-box li{font-size:14px;color:#0F5744;line-height:1.7}
+
+/* RED BOX */
+.red-box{background:#FEE2E2;border:1px solid #FCA5A5;border-radius:12px;padding:24px 28px;margin-bottom:12px}
+.red-box .label{font-size:11px;font-weight:800;color:#991B1B;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.red-box p,.red-box li{font-size:14px;color:#991B1B;line-height:1.7}
+
+/* QUOTE */
+.quote-block{border-left:4px solid var(--mint);padding:20px 24px;background:white;border-radius:0 12px 12px 0;margin-bottom:16px}
+.quote-block .quote-text{font-size:18px;font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:8px}
+.quote-block .quote-context{font-size:13px;color:var(--gray)}
+
+/* OBJECTIONS */
+.obj-grid{display:grid;gap:12px}
+.obj-card{background:white;border:1px solid var(--light);border-radius:12px;padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.obj-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.obj-left .obj-label{color:#991B1B}
+.obj-right .obj-label{color:#0F5744}
+.obj-text{font-size:14px;line-height:1.6}
+.obj-left .obj-text{color:#7F1D1D}
+.obj-right .obj-text{color:#0F5744}
+
+/* PILLARS */
+.pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pillar{background:white;border:1px solid var(--light);border-radius:14px;padding:24px 20px;text-align:center}
+.pillar-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:20px}
+.pillar h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.pillar p{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* CTA BLOCK */
+.cta-block{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:16px;padding:48px;text-align:center;color:white}
+.cta-block h3{font-size:28px;font-weight:800;margin-bottom:12px}
+.cta-block p{color:rgba(255,255,255,0.65);font-size:16px;margin-bottom:28px}
+.cta-btn{display:inline-block;background:var(--mint);color:var(--navy);font-size:15px;font-weight:800;padding:14px 36px;border-radius:10px;text-decoration:none;letter-spacing:0.3px}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,0.45);text-align:center;padding:40px;font-size:13px}
+footer strong{color:white}
+
+@media(max-width:768px){
+  .grid-2,.grid-3,.pillar-grid{grid-template-columns:1fr}
+  .obj-card{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  nav ul{display:none}
+  .container{padding:48px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg">
+      <defs><style>.mk{fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}.wd{fill:#fff;font-family:Arial,sans-serif;font-size:132px;font-weight:700;letter-spacing:-2px}</style></defs>
+      <g transform="translate(36,26)">
+        <path class="mk" d="M118 20 C88 6,53 10,32 34 C9 61,10 100,27 132 C39 155,42 178,44 210 C46 243,56 266,76 266 C93 266,102 248,109 224 C116 202,124 191,136 191 C148 191,156 202,163 224 C170 248,179 266,196 266 C216 266,226 243,228 210 C230 178,233 155,245 132 C262 100,263 61,240 34 C219 10,184 6,154 20 C142 26,130 26,118 20 Z"/>
+        <path class="mk" d="M194 84 C177 74,156 68,133 68 C74 68,36 110,36 165 C36 220,74 262,133 262 C156 262,177 256,194 246"/>
+        <path class="mk" d="M118 219 C103 214,90 201,90 184 C90 166,102 151,120 147 C137 144,151 154,160 170"/>
+      </g>
+      <text x="340" y="205" class="wd">Dental C</text>
+    </svg>
+    <span class="nav-tag">Manual de Copy</span>
+  </div>
+  <ul>
+    <li><a href="#puv">PUV</a></li>
+    <li><a href="#voz">Tom de Voz</a></li>
+    <li><a href="#mensagens">Mensagens</a></li>
+    <li><a href="#objecoes">Objeções</a></li>
+    <li><a href="#canais">Por Canal</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Manual de Copy — Dental C</div>
+  <h1>As palavras que<br>convertem <em>sorrisos</em></h1>
+  <p>Guia completo de comunicação para a Dental C. Como falar, o que dizer e como dizer em cada canal e situação.</p>
+</div>
+
+<!-- 1. PUV -->
+<div class="container" id="puv">
+  <div class="section-tag">01 — Proposta Única de Valor</div>
+  <h2>Nossa PUV</h2>
+  <p class="section-desc">A razão pela qual o paciente escolhe a Dental C e não a concorrência. Deve estar em todos os pontos de contato.</p>
+
+  <div class="highlight">
+    <div class="highlight-tag">Headline Principal</div>
+    <h3>"O sorriso que você sempre quis, com o cuidado que você merece."</h3>
+    <p>Para adultos de 25 a 55 anos, classes B e C em Uberlândia, que querem cuidar do sorriso mas têm medo do dentista e insegurança com o preço — somos a clínica que entrega atendimento humanizado, com o mesmo dentista sempre, parcelamento em até 18x e zero surpresas no orçamento.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Versão Curta (Bio / Tagline)</div>
+      <p>"Atendimento humanizado. Mesmo dentista sempre. Parcelamento em 18x."</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Versão WhatsApp (Abertura)</div>
+      <p>"Aqui você é atendido pelo mesmo profissional sempre, sem julgamento e sem surpresa no preço. Quer conhecer?"</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Versão Anúncio (Headline)</div>
+      <p>"Aqui você não precisa ter medo. Avaliação gratuita, parcelamento em 18x e o mesmo dentista em todas as consultas."</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Versão Indicação</div>
+      <p>"Leva seu amigo na Dental C. A clínica onde você é tratado como gente, não como número."</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 2. POSICIONAMENTO -->
+<div class="container" id="posicionamento">
+  <div class="section-tag">02 — Posicionamento</div>
+  <h2>Quem somos e por que importa</h2>
+  <p class="section-desc">Como a Dental C se apresenta ao mundo e o que nos diferencia de cada tipo de concorrente.</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Sobre a Dental C</div>
+    <p>A Dental C é uma clínica odontológica em Uberlândia com atendimento multi-especialidade e foco em humanização. Diferente das grandes redes de franquia que padronizam o atendimento e tratam o paciente como número, aqui cada paciente tem um dentista de referência que conhece seu histórico, explica cada etapa e só começa o procedimento quando você estiver seguro. Parcelamos em até 18x para que o preço nunca seja a razão para adiar o seu sorriso.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Vs. Franquias (OdontoCompany / Sorridents)</div>
+      <p>Elas vendem escala. <strong>Nós vendemos continuidade.</strong> Aqui você sempre é atendido pelo mesmo profissional que te conhece pelo nome.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Vs. Clínicas de Alto Ticket</div>
+      <p>Elas vendem exclusividade inacessível. <strong>Nós vendemos qualidade acessível.</strong> Mesmo padrão de cuidado, parcelado do jeito que você consegue pagar.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Vs. DTC Digital (SouSmile)</div>
+      <p>Eles vendem conveniência sem contato. <strong>Nós vendemos confiança com presença.</strong> Aqui tem dentista olhando nos seus olhos e explicando tudo.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 3. TOM DE VOZ -->
+<div class="container" id="voz">
+  <div class="section-tag">03 — Tom de Voz</div>
+  <h2>Como a Dental C fala</h2>
+  <p class="section-desc">Nossa voz é de um profissional de confiança que também é humano. Acolhedor, direto e honesto.</p>
+
+  <div class="pillar-grid" style="margin-bottom:32px">
+    <div class="pillar">
+      <div class="pillar-icon" style="background:#EEF3FB">🤝</div>
+      <h4>Acolhedor</h4>
+      <p>Faz o paciente sentir que está em boas mãos desde o primeiro "oi".</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon" style="background:#E0FAF5">✅</div>
+      <h4>Direto</h4>
+      <p>Sem rodeios. O paciente sabe exatamente o que esperar.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon" style="background:#EEF3FB">💡</div>
+      <h4>Confiante</h4>
+      <p>Fala com autoridade sem intimidar ou usar jargão excessivo.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon" style="background:#E0FAF5">❤️</div>
+      <h4>Humano</h4>
+      <p>Reconhece o medo e a insegurança sem julgamento.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="mint-box">
+      <div class="label">Fale assim</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+        <li>✓ "Aqui você sempre é atendido pelo mesmo dentista."</li>
+        <li>✓ "Avaliação gratuita, sem compromisso."</li>
+        <li>✓ "Parcelamos em até 18x para você não adiar mais."</li>
+        <li>✓ "Entendemos o medo. Por isso explicamos cada etapa."</li>
+        <li>✓ "Respondemos em até 5 minutos pelo WhatsApp."</li>
+        <li>✓ "Sem surpresas no orçamento. Combinamos tudo antes."</li>
+      </ul>
+    </div>
+    <div class="red-box">
+      <div class="label">Evite assim</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+        <li>✗ "Excelência em odontologia de ponta avançada."</li>
+        <li>✗ "O melhor preço da cidade garantido!"</li>
+        <li>✗ "Procedimentos de alta complexidade e baixa invasividade."</li>
+        <li>✗ "Não perca essa oportunidade IMPERDÍVEL!!!"</li>
+        <li>✗ "Somos os melhores de Uberlândia."</li>
+        <li>✗ "Tecnologia de última geração para o seu sorriso perfeito."</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 4. MENSAGENS POR PÚBLICO -->
+<div class="container" id="mensagens">
+  <div class="section-tag">04 — Mensagens por Público</div>
+  <h2>O que dizer para cada perfil</h2>
+  <p class="section-desc">Cada paciente tem um gatilho diferente. Adapte a mensagem sem mudar quem você é.</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Perfil 1 — Com medo do dentista (gatilho: segurança)</div>
+    <p><strong>Mensagem central:</strong> "Aqui ninguém é julgado por quanto tempo faz que não vai ao dentista. A Dra. [Nome] explica cada etapa antes de começar e só avança quando você se sentir seguro. Seu ritmo é o nosso ritmo."</p>
+    <br>
+    <p><strong>Headline de anúncio:</strong> "Com medo de dentista? A gente entende — e respeita."</p>
+    <br>
+    <p><strong>CTA:</strong> "Venha conhecer sem compromisso. A avaliação é gratuita."</p>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Perfil 2 — Busca estética (gatilho: autoestima)</div>
+    <p><strong>Mensagem central:</strong> "Você não precisa esconder o sorriso em fotos. Clareamento, aparelho e facetas a partir de [valor] com parcelamento em até 18x. O sorriso que você imagina está mais perto do que você pensa."</p>
+    <br>
+    <p><strong>Headline de anúncio:</strong> "Seu sorriso novo em até 18x sem juros."</p>
+    <br>
+    <p><strong>CTA:</strong> "Avalie grátis. Descubra qual tratamento é ideal para você."</p>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Perfil 3 — Urgência / dor (gatilho: alívio imediato)</div>
+    <p><strong>Mensagem central:</strong> "Está com dor? A Dental C atende urgências com agilidade e sem enrolação. Entre em contato agora e a gente te encaixa o mais rápido possível."</p>
+    <br>
+    <p><strong>Headline de anúncio:</strong> "Com dor de dente? Não espera. Nos chama agora."</p>
+    <br>
+    <p><strong>CTA:</strong> "Fale com a gente pelo WhatsApp. Atendemos urgências."</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Perfil 4 — Indicação (gatilho: confiança validada)</div>
+    <p><strong>Mensagem central:</strong> "Seu amigo te indicou porque você merece o mesmo cuidado que ele recebeu. Na Dental C, cada paciente novo vem com a confiança de quem já foi atendido aqui."</p>
+    <br>
+    <p><strong>Headline de anúncio:</strong> "Te indicaram a Dental C? Boa notícia. Sua avaliação é gratuita."</p>
+    <br>
+    <p><strong>CTA:</strong> "Agende agora. Seu primeiro atendimento não custa nada."</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 5. OBJEÇÕES -->
+<div class="container" id="objecoes">
+  <div class="section-tag">05 — Manejo de Objeções</div>
+  <h2>Como responder às principais objeções</h2>
+  <p class="section-desc">Todo paciente tem uma razão para não vir. Nossa função é remover essa barreira com empatia e honestidade.</p>
+
+  <div class="obj-grid">
+    <div class="obj-card">
+      <div class="obj-left">
+        <div class="obj-label">Objeção</div>
+        <p class="obj-text">"Tá caro. Não tenho dinheiro agora."</p>
+      </div>
+      <div class="obj-right">
+        <div class="obj-label">Resposta</div>
+        <p class="obj-text">"Entendo! Por isso parcelamos em até 18x sem juros — a parcela fica menor que uma TV por mês. E a avaliação para entender o que você precisa é gratuita, sem compromisso. Quer vir conhecer primeiro?"</p>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-left">
+        <div class="obj-label">Objeção</div>
+        <p class="obj-text">"Tenho muito medo de dentista."</p>
+      </div>
+      <div class="obj-right">
+        <div class="obj-label">Resposta</div>
+        <p class="obj-text">"Você não é o único! A maioria dos nossos pacientes veio com medo na primeira vez. A Dra. [Nome] explica tudo antes de começar e nada é feito sem o seu sinal. Que tal vir só para conhecer a clínica sem fazer nada?"</p>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-left">
+        <div class="obj-label">Objeção</div>
+        <p class="obj-text">"Vou pensar e te falo."</p>
+      </div>
+      <div class="obj-right">
+        <div class="obj-label">Resposta</div>
+        <p class="obj-text">"Claro, sem pressão! Só quero te lembrar que a avaliação é gratuita, então você não arrisca nada vindo conhecer. Posso te mandar os horários disponíveis para você escolher o melhor?"</p>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-left">
+        <div class="obj-label">Objeção</div>
+        <p class="obj-text">"Vi mais barato em outra clínica."</p>
+      </div>
+      <div class="obj-right">
+        <div class="obj-label">Resposta</div>
+        <p class="obj-text">"Entendo a comparação! O que faz a diferença aqui é que você é atendido sempre pelo mesmo dentista que conhece seu histórico. Mas se preferir começar com a avaliação gratuita, pode vir sem compromisso para conhecer."</p>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-left">
+        <div class="obj-label">Objeção</div>
+        <p class="obj-text">"Não tenho tempo para ir ao dentista."</p>
+      </div>
+      <div class="obj-right">
+        <div class="obj-label">Resposta</div>
+        <p class="obj-text">"A gente atende também aos sábados! E a avaliação dura em média 30 minutos. Me fala qual horário seria mais fácil para você e eu verifico a agenda."</p>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-left">
+        <div class="obj-label">Objeção</div>
+        <p class="obj-text">"Não conheço a clínica. Como sei que é boa?"</p>
+      </div>
+      <div class="obj-right">
+        <div class="obj-label">Resposta</div>
+        <p class="obj-text">"Completamente justo! Você pode ver os depoimentos dos nossos pacientes no Google e no Instagram. E se quiser, a primeira visita é gratuita — assim você conhece a equipe e a clínica antes de decidir qualquer coisa."</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 6. POR CANAL -->
+<div class="container" id="canais">
+  <div class="section-tag">06 — Copy por Canal</div>
+  <h2>O que escrever em cada lugar</h2>
+  <p class="section-desc">A essência da mensagem é a mesma. O formato e o tom variam de acordo com onde o paciente está.</p>
+
+  <!-- WhatsApp -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">WhatsApp — Script de Atendimento</div>
+    <div style="display:grid;gap:12px">
+      <div style="background:#F0F2F5;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px">
+        <div style="background:white;border-radius:0 8px 8px 8px;padding:10px 14px;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,0.08)">
+          <p style="font-size:13px;color:#1B2A4A">Olá, Mariana! 😊 Sou a <strong>Ana</strong>, da <strong>Dental C</strong>. Vi que você tem interesse em cuidar do sorriso. Como posso te ajudar?</p>
+          <p style="font-size:10px;color:#8A9AB5;margin-top:4px">Dental C • agora</p>
+        </div>
+        <div style="background:#DCF8C6;border-radius:8px 0 8px 8px;padding:10px 14px;max-width:80%;align-self:flex-end;box-shadow:0 1px 2px rgba(0,0,0,0.08)">
+          <p style="font-size:13px;color:#1B2A4A">Oi! Tenho interesse em clareamento. Quanto custa?</p>
+        </div>
+        <div style="background:white;border-radius:0 8px 8px 8px;padding:10px 14px;max-width:85%;box-shadow:0 1px 2px rgba(0,0,0,0.08)">
+          <p style="font-size:13px;color:#1B2A4A">Que ótimo, Mariana! O clareamento começa a partir de R$350 e parcelamos em até 18x 🦷 O valor exato depende de uma avaliação — que é <strong>gratuita</strong>! Assim a Dra. avalia o seu caso e te diz o melhor tratamento. Quando você pode vir?</p>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text2)"><strong>Regras:</strong> Sempre use o nome do paciente. Nunca mande tabela de preços sem antes qualificar a necessidade. Sempre ofereça a avaliação gratuita como próximo passo. SLA: responder em até 5 minutos.</p>
+    </div>
+  </div>
+
+  <!-- Instagram Bio -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Instagram — Bio Otimizada</div>
+    <div style="background:#F7F9FC;border-radius:10px;padding:16px 20px;font-size:14px;line-height:1.8;color:var(--text);border:1px solid var(--light);font-family:monospace">
+      🦷 Dental C Uberlândia<br>
+      Atendimento humanizado sem medo e sem surpresa<br>
+      ✅ Parcelamento em até 18x<br>
+      📍 Uberlândia, MG<br>
+      👇 Agende sua avaliação gratuita
+    </div>
+  </div>
+
+  <!-- Legendas Instagram -->
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-title">Legenda — Antes e Depois</div>
+      <p style="font-size:14px;line-height:1.7">Seis meses de tratamento. Uma vida de sorriso confiante. ✨<br><br>A [Nome] chegou aqui sem acreditar que conseguiria ter o sorriso dos sonhos. Hoje ela não para de sorrir — e a gente não cansa de ver.<br><br>Quer descobrir o que o seu sorriso pode ser? A avaliação é gratuita e sem compromisso 👇<br><br>#DentalC #ClareamentoDental #OrtodontiaUberlândia #DentistaUberlândia</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Legenda — Educativo</div>
+      <p style="font-size:14px;line-height:1.7">3 sinais que você não deveria ignorar 🚨<br><br>1️⃣ Sensibilidade ao frio ou calor<br>2️⃣ Gengiva sangrando ao escovar<br>3️⃣ Faz mais de 1 ano sem ir ao dentista<br><br>Nenhum desses é normal. Todos são tratáveis quando pegos cedo.<br><br>A sua avaliação na Dental C é gratuita. Agenda no link da bio 👆<br><br>#SaúdeBucal #DentistaUberlândia #DentalC</p>
+    </div>
+  </div>
+
+  <!-- Google Ads -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Google Ads — Headlines e Descrições</div>
+    <div style="display:grid;gap:12px">
+      <div style="background:#F7F9FC;border-radius:8px;padding:14px 18px;border:1px solid var(--light)">
+        <p style="font-size:11px;color:var(--gray);margin-bottom:6px;font-weight:600">HEADLINES (máx 30 caracteres)</p>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--blue)">
+          <span>Dentista em Uberlândia</span>
+          <span>Avaliação Gratuita Hoje</span>
+          <span>Parcelamento em 18x</span>
+          <span>Atendimento Humanizado</span>
+          <span>Clareamento a partir R$350</span>
+          <span>Mesmo Dentista Sempre</span>
+        </div>
+      </div>
+      <div style="background:#F7F9FC;border-radius:8px;padding:14px 18px;border:1px solid var(--light)">
+        <p style="font-size:11px;color:var(--gray);margin-bottom:6px;font-weight:600">DESCRIÇÕES (máx 90 caracteres)</p>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--text)">
+          <span>"Clínica odontológica em Uberlândia com atendimento humanizado e parcelamento em 18x."</span>
+          <span>"Avaliação gratuita e sem compromisso. Agende pelo WhatsApp em 2 minutos."</span>
+          <span>"Clareamento, implante e ortodontia com o mesmo dentista sempre. Sem surpresas no preço."</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meta Ads -->
+  <div class="card">
+    <div class="card-title">Meta Ads — Copies por Ângulo</div>
+    <div style="display:grid;gap:12px">
+      <div style="background:#F7F9FC;border-radius:8px;padding:16px 20px;border:1px solid var(--light)">
+        <p style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Ângulo 1 — Medo / Humanização</p>
+        <p style="font-size:14px;line-height:1.7">Você evita ir ao dentista porque tem medo? Não está sozinho.<br><br>Na Dental C em Uberlândia, a Dra. explica cada etapa antes de começar. Nada é feito sem o seu ok. E você sempre é atendido pela mesma profissional que já te conhece.<br><br>👉 Avaliação gratuita, sem compromisso. Agenda pelo link abaixo.</p>
+      </div>
+      <div style="background:#F7F9FC;border-radius:8px;padding:16px 20px;border:1px solid var(--light)">
+        <p style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Ângulo 2 — Preço / Parcelamento</p>
+        <p style="font-size:14px;line-height:1.7">Seu sorriso novo a partir de R$XX por mês. 💸<br><br>Clareamento, aparelho invisível e implante com parcelamento em até 18x sem juros na Dental C Uberlândia.<br><br>Avaliação gratuita para descobrir qual tratamento é ideal para você.<br><br>👉 Agende agora pelo link.</p>
+      </div>
+      <div style="background:#F7F9FC;border-radius:8px;padding:16px 20px;border:1px solid var(--light)">
+        <p style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Ângulo 3 — Urgência / Avaliação Grátis</p>
+        <p style="font-size:14px;line-height:1.7">Faz mais de 1 ano sem ir ao dentista? 👀<br><br>A gente não julga. Mas a gente cuida.<br><br>Venha fazer sua avaliação gratuita na Dental C em Uberlândia. 30 minutos para entender o que seu sorriso precisa — sem pagar nada por isso.<br><br>👉 Agende pelo link abaixo. Atendemos também aos sábados.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 7. SWOT DE COPY -->
+<div class="container">
+  <div class="section-tag">07 — Análise de Comunicação</div>
+  <h2>O que nossa comunicação precisa transmitir</h2>
+  <p class="section-desc">Com base no diagnóstico de mercado e no posicionamento definido.</p>
+
+  <div class="grid-2">
+    <div class="mint-box">
+      <div class="label">Forças para comunicar</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+        <li>✓ Mesmo dentista sempre — continuidade e vínculo</li>
+        <li>✓ Atendimento humanizado sem julgamento</li>
+        <li>✓ Parcelamento em até 18x sem juros</li>
+        <li>✓ Multi-especialidade: clareamento, ortodontia, implante</li>
+        <li>✓ Avaliação gratuita como porta de entrada sem risco</li>
+      </ul>
+    </div>
+    <div class="red-box">
+      <div class="label">Fraquezas para não expor</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+        <li>✗ Não comparar preço com franquias publicamente</li>
+        <li>✗ Não prometer "o mais barato" — não é esse o posicionamento</li>
+        <li>✗ Não usar linguagem técnica como "implante osseointegrado"</li>
+        <li>✗ Não fazer promessas de resultado sem avaliação prévia</li>
+        <li>✗ Não publicar antes/depois sem autorização escrita do paciente</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 8. SORRISO PREMIADO -->
+<div class="container">
+  <div class="section-tag">08 — Programa de Indicação</div>
+  <h2>Sorriso Premiado</h2>
+  <p class="section-desc">Roteiro de comunicação para ativar o canal de indicações.</p>
+
+  <div class="highlight" style="margin-bottom:16px">
+    <div class="highlight-tag">Como funciona</div>
+    <h3>Indique um amigo. Ganhe uma limpeza grátis.</h3>
+    <p>Para cada amigo ou familiar que agendar e comparecer à primeira consulta na Dental C indicado por você, você ganha uma limpeza profissional gratuita. Simples assim.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Mensagem para enviar ao paciente atual</div>
+      <p style="font-size:14px;line-height:1.7">"Olá, [Nome]! 😊 Você sabia que ao indicar um amigo para a Dental C, você ganha uma limpeza profissional gratuita?<br><br>Basta que ele venha à primeira consulta com o seu nome como indicação. Rápido, fácil e você ainda ajuda alguém a cuidar do sorriso.<br><br>Tem alguém que você gostaria de indicar?"</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Mensagem para o indicado</div>
+      <p style="font-size:14px;line-height:1.7">"Oi, [Nome]! 😊 O [Nome do indicador] pensou em você e te indicou para conhecer a Dental C.<br><br>Sua avaliação é gratuita e sem compromisso — 30 minutos para entender o que seu sorriso precisa.<br><br>Podemos agendar? Qual dia e horário funcionam melhor para você?"</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CTA FINAL -->
+<div class="container">
+  <div class="cta-block">
+    <h3>Manual sempre atualizado</h3>
+    <p>Este documento é vivo. Atualize com os criativos vencedores, novas objeções identificadas e mensagens que convertiram melhor a cada mês.</p>
+    <a href="#puv" class="cta-btn">Voltar ao início</a>
+  </div>
+</div>
+
+<footer>
+  <strong>Dental C</strong> — Manual de Copy v1.0<br>
+  <span style="margin-top:8px;display:block;">Uberlândia, MG • 2025 • Desenvolvido com V4 Company</span>
+</footer>
+
+</body>
+</html>

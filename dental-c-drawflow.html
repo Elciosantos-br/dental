@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental C — Drawflow</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0f1a;font-family:'Helvetica Neue',Arial,sans-serif;overflow:hidden;height:100vh;width:100vw}
+
+/* CANVAS */
+#canvas{width:100%;height:100vh;position:relative;overflow:hidden}
+svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* NODES */
+.node{position:absolute;z-index:2;border-radius:12px;padding:14px 18px;min-width:160px;cursor:grab;user-select:none;transition:box-shadow .2s;border:1.5px solid}
+.node:active{cursor:grabbing}
+.node-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.node-label{font-size:13px;font-weight:700;line-height:1.3}
+.node-sub{font-size:11px;margin-top:4px;opacity:.7;line-height:1.4}
+
+/* TIPOS */
+.node-source{background:#1B2A4A;border-color:#2E6FD9;color:white}
+.node-source .node-title{color:#3ECFB2}
+.node-action{background:#152238;border-color:#2E6FD9;color:white}
+.node-action .node-title{color:#2E6FD9}
+.node-convert{background:#0F2A1F;border-color:#3ECFB2;color:white}
+.node-convert .node-title{color:#3ECFB2}
+.node-result{background:#1a1025;border-color:#7C3AED;color:white}
+.node-result .node-title{color:#A78BFA}
+.node-warn{background:#2A1505;border-color:#F59E0B;color:white}
+.node-warn .node-title{color:#FCD34D}
+
+/* LABELS DO FLOW */
+.flow-label{position:absolute;z-index:3;background:rgba(10,15,26,.85);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:3px 10px;font-size:10px;font-weight:700;color:rgba(255,255,255,.6);pointer-events:none;white-space:nowrap;letter-spacing:.5px}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,26,.95);border-bottom:1px solid rgba(255,255,255,.08);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.header-logo{display:flex;align-items:center;gap:10px}
+.header-logo svg{height:28px;width:auto}
+.header-tag{background:#3ECFB2;color:#0a0f1a;font-size:10px;font-weight:800;padding:3px 10px;border-radius:100px;letter-spacing:1px;text-transform:uppercase}
+.header-title{color:white;font-size:13px;font-weight:600}
+
+/* LEGENDA */
+.legend{position:fixed;bottom:20px;right:20px;z-index:100;background:rgba(10,15,26,.95);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 18px}
+.legend-title{color:rgba(255,255,255,.5);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.legend-item{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend-text{font-size:11px;color:rgba(255,255,255,.6)}
+
+/* TOOLTIP */
+.tooltip{position:fixed;z-index:200;background:#1B2A4A;border:1px solid #2E6FD9;border-radius:8px;padding:10px 14px;font-size:12px;color:white;pointer-events:none;display:none;max-width:220px;line-height:1.5}
+
+/* BTN PRINT */
+.btn-print{background:#2E6FD9;color:white;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-print:hover{background:#1e5bc4}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">
+    <svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg">
+      <defs><style>.mk{fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}.wd{fill:#fff;font-family:Arial;font-size:132px;font-weight:700}</style></defs>
+      <g transform="translate(36,26)">
+        <path class="mk" d="M118 20 C88 6,53 10,32 34 C9 61,10 100,27 132 C39 155,42 178,44 210 C46 243,56 266,76 266 C93 266,102 248,109 224 C116 202,124 191,136 191 C148 191,156 202,163 224 C170 248,179 266,196 266 C216 266,226 243,228 210 C230 178,233 155,245 132 C262 100,263 61,240 34 C219 10,184 6,154 20 C142 26,130 26,118 20 Z"/>
+        <path class="mk" d="M194 84 C177 74,156 68,133 68 C74 68,36 110,36 165 C36 220,74 262,133 262 C156 262,177 256,194 246"/>
+        <path class="mk" d="M118 219 C103 214,90 201,90 184 C90 166,102 151,120 147 C137 144,151 154,160 170"/>
+      </g>
+      <text x="340" y="205" class="wd">Dental C</text>
+    </svg>
+    <div class="header-tag">Drawflow</div>
+  </div>
+  <div class="header-title">Fluxo de Aquisição e Conversão de Pacientes</div>
+  <button class="btn-print" onclick="window.print()">Exportar para Print</button>
+</div>
+
+<!-- TOOLTIP -->
+<div class="tooltip" id="tooltip"></div>
+
+<!-- CANVAS -->
+<div id="canvas">
+  <svg class="lines" id="svgLines"></svg>
+</div>
+
+<!-- LEGENDA -->
+<div class="legend">
+  <div class="legend-title">Legenda</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1B2A4A;border:1.5px solid #2E6FD9"></div><div class="legend-text">Fonte de tráfego</div></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#152238;border:1.5px solid #2E6FD9"></div><div class="legend-text">Ação / Canal</div></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#0F2A1F;border:1.5px solid #3ECFB2"></div><div class="legend-text">Conversão</div></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1a1025;border:1.5px solid #7C3AED"></div><div class="legend-text">Resultado</div></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#2A1505;border:1.5px solid #F59E0B"></div><div class="legend-text">Reativação</div></div>
+</div>
+
+<script>
+// ============================================================
+// DEFINIÇÃO DOS NÓS
+// ============================================================
+const nodes = [
+
+  // FONTES DE TRÁFEGO
+  { id:'meta', x:60, y:120, type:'source', title:'Tráfego Pago', label:'Meta Ads', sub:'R$4.000/mês\nFace + Instagram', tooltip:'Campanhas de topo, meio e fundo de funil. Reels antes/depois + oferta de avaliação gratuita.' },
+  { id:'google', x:60, y:260, type:'source', title:'Tráfego Pago', label:'Google Ads', sub:'R$2.000/mês\nSearch Local', tooltip:'Keywords: "dentista uberlândia", "clareamento", "implante". CPL estimado: R$60.' },
+  { id:'organic', x:60, y:400, type:'source', title:'Orgânico', label:'Instagram / TikTok', sub:'3x/semana\nReels da dentista', tooltip:'Reels educativos, antes/depois e depoimentos. Meta: 500 seguidores em 90 dias.' },
+  { id:'indicacao', x:60, y:540, type:'source', title:'Indicação', label:'Sorriso Premiado', sub:'Limpeza grátis\npor indicação', tooltip:'Pacientes atuais indicam amigos. Meta: +10 leads/mês sem custo de mídia.' },
+
+  // LANDING PAGE
+  { id:'lp', x:310, y:190, type:'action', title:'Ambiente', label:'Landing Page', sub:'Formulário + PUV\nProva social', tooltip:'Página com PUV, depoimentos, formulário de agendamento integrado ao Feegow. Pixel instalado.' },
+
+  // WHATSAPP
+  { id:'wa', x:310, y:380, type:'action', title:'Canal Principal', label:'WhatsApp Business', sub:'SLA: 5 min\nLetalk + playbook', tooltip:'Chatbot de boas-vindas + atendimento humano. Script de 5 etapas. Cadência de follow-up.' },
+
+  // CRM
+  { id:'crm', x:560, y:280, type:'action', title:'CRM', label:'Pipedrive', sub:'5 etapas\nFunil estruturado', tooltip:'Novo Lead → Contato → Qualificado → Agendado → Paciente. SLA por etapa definido.' },
+
+  // QUALIFICAÇÃO
+  { id:'qual', x:560, y:440, type:'action', title:'Qualificação', label:'SDR / Recepcionista', sub:'Script BANT\nFollowup 5 contatos/7d', tooltip:'Identifica necessidade, urgência e orçamento antes de passar para agenda.' },
+
+  // AGENDAMENTO
+  { id:'agenda', x:800, y:280, type:'convert', title:'Agendamento', label:'Feegow', sub:'Lembrete 24h antes\n-30% no-show', tooltip:'Agendamento online integrado. Lembrete automático 24h antes reduz no-show em 30%.' },
+
+  // CONSULTA
+  { id:'consulta', x:800, y:440, type:'convert', title:'Conversão', label:'Consulta Gratuita', sub:'30 min\nSem compromisso', tooltip:'Avaliação gratuita como CTA principal. Dentista apresenta plano de tratamento com parcelamento.' },
+
+  // FECHAMENTO
+  { id:'fechamento', x:1040, y:360, type:'convert', title:'Fechamento', label:'Paciente Novo', sub:'Ticket médio R$1.800\nParc. 18x', tooltip:'Paciente aprova orçamento e inicia tratamento. Registrado no CRM como Ganho.' },
+
+  // RESULTADOS
+  { id:'nps', x:1240, y:220, type:'result', title:'Retenção', label:'NPS Automático', sub:'48h pós-consulta\nMeta: 70+', tooltip:'Pesquisa de satisfação via WhatsApp 48h após consulta. Promotores viram fonte de indicação.' },
+  { id:'receita', x:1240, y:360, type:'result', title:'Resultado', label:'Receita', sub:'R$39k→R$92k\nem 3 meses', tooltip:'Mês 1: R$39.600 | Mês 2: R$55.800 | Mês 3: R$92.000. ROAS de 6.6x a 11.5x.' },
+  { id:'ltv', x:1240, y:500, type:'result', title:'Fidelização', label:'LTV do Paciente', sub:'Retorno 6 em 6 meses\nCross-sell', tooltip:'Check-up semestral automático + upsell de tratamentos. LTV médio: R$5.400 em 3 anos.' },
+
+  // REATIVAÇÃO
+  { id:'inativo', x:800, y:600, type:'warn', title:'Reativação', label:'Base Inativa', sub:'+12 meses sem retorno\n~400 pacientes', tooltip:'Lista segmentada por tratamento. Campanha de reativação via WhatsApp com check-up grátis.' },
+  { id:'reativ', x:1040, y:600, type:'warn', title:'Campanha', label:'Reativação Ativa', sub:'Meta: 10% em 90d\nCAC < R$50', tooltip:'Disparos em lotes de 50/dia. Oferta segmentada por tipo de tratamento anterior.' },
+];
+
+// ============================================================
+// CONEXÕES (from → to, label)
+// ============================================================
+const edges = [
+  { from:'meta', to:'lp', label:'clique no anúncio' },
+  { from:'meta', to:'wa', label:'CTA WhatsApp' },
+  { from:'google', to:'lp', label:'clique no anúncio' },
+  { from:'google', to:'wa', label:'clique ligar' },
+  { from:'organic', to:'wa', label:'link na bio' },
+  { from:'indicacao', to:'wa', label:'contato direto' },
+  { from:'lp', to:'wa', label:'formulário enviado' },
+  { from:'wa', to:'crm', label:'lead qualificado' },
+  { from:'wa', to:'qual', label:'atendimento' },
+  { from:'qual', to:'crm', label:'update pipeline' },
+  { from:'crm', to:'agenda', label:'etapa agendado' },
+  { from:'qual', to:'agenda', label:'agendamento' },
+  { from:'agenda', to:'consulta', label:'show rate 70%' },
+  { from:'consulta', to:'fechamento', label:'conversão 40%' },
+  { from:'fechamento', to:'nps', label:'pós-consulta' },
+  { from:'fechamento', to:'receita', label:'pagamento' },
+  { from:'fechamento', to:'ltv', label:'retorno 6m' },
+  { from:'nps', to:'indicacao', label:'promotores ativos' },
+  { from:'inativo', to:'reativ', label:'lista segmentada' },
+  { from:'reativ', to:'wa', label:'reengajamento' },
+];
+
+// ============================================================
+// RENDER
+// ============================================================
+const canvas = document.getElementById('canvas');
+const svgEl = document.getElementById('svgLines');
+const tooltip = document.getElementById('tooltip');
+const HEADER_H = 56;
+
+const nodeEls = {};
+
+nodes.forEach(n => {
+  const el = document.createElement('div');
+  el.className = `node node-${n.type}`;
+  el.id = 'n_' + n.id;
+  el.style.left = n.x + 'px';
+  el.style.top = (n.y + HEADER_H) + 'px';
+  el.innerHTML = `
+    <div class="node-title">${n.title}</div>
+    <div class="node-label">${n.label}</div>
+    <div class="node-sub">${(n.sub||'').replace(/\n/g,'<br>')}</div>
+  `;
+
+  // Drag
+  let dragging = false, ox, oy;
+  el.addEventListener('mousedown', e => {
+    dragging = true;
+    ox = e.clientX - el.offsetLeft;
+    oy = e.clientY - el.offsetTop;
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    el.style.left = (e.clientX - ox) + 'px';
+    el.style.top = (e.clientY - oy) + 'px';
+    drawEdges();
+  });
+  document.addEventListener('mouseup', () => { dragging = false; });
+
+  // Tooltip
+  if (n.tooltip) {
+    el.addEventListener('mouseenter', e => {
+      tooltip.textContent = n.tooltip;
+      tooltip.style.display = 'block';
+    });
+    el.addEventListener('mousemove', e => {
+      tooltip.style.left = (e.clientX + 12) + 'px';
+      tooltip.style.top = (e.clientY - 8) + 'px';
+    });
+    el.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+  }
+
+  canvas.appendChild(el);
+  nodeEls[n.id] = el;
+});
+
+function getCenter(el) {
+  return {
+    x: el.offsetLeft + el.offsetWidth / 2,
+    y: el.offsetTop + el.offsetHeight / 2
+  };
+}
+
+function getRight(el) {
+  return { x: el.offsetLeft + el.offsetWidth, y: el.offsetTop + el.offsetHeight / 2 };
+}
+
+function getLeft(el) {
+  return { x: el.offsetLeft, y: el.offsetTop + el.offsetHeight / 2 };
+}
+
+const colorMap = {
+  source: '#2E6FD9', action: '#2E6FD9', convert: '#3ECFB2',
+  result: '#7C3AED', warn: '#F59E0B'
+};
+
+function drawEdges() {
+  svgEl.innerHTML = '';
+
+  // Defs
+  const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+  ['#2E6FD9','#3ECFB2','#7C3AED','#F59E0B'].forEach((col, i) => {
+    const m = document.createElementNS('http://www.w3.org/2000/svg','marker');
+    m.setAttribute('id', 'arr'+i);
+    m.setAttribute('viewBox','0 0 10 10');
+    m.setAttribute('refX','8');
+    m.setAttribute('refY','5');
+    m.setAttribute('markerWidth','5');
+    m.setAttribute('markerHeight','5');
+    m.setAttribute('orient','auto-start-reverse');
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d','M2 1L8 5L2 9');
+    p.setAttribute('fill','none');
+    p.setAttribute('stroke',col);
+    p.setAttribute('stroke-width','1.5');
+    p.setAttribute('stroke-linecap','round');
+    m.appendChild(p);
+    defs.appendChild(m);
+  });
+  svgEl.appendChild(defs);
+
+  const arrIds = {'#2E6FD9':'arr0','#3ECFB2':'arr1','#7C3AED':'arr2','#F59E0B':'arr3'};
+
+  edges.forEach(edge => {
+    const fromEl = nodeEls[edge.from];
+    const toEl = nodeEls[edge.to];
+    if (!fromEl || !toEl) return;
+
+    const fromN = nodes.find(n => n.id === edge.from);
+    const toN = nodes.find(n => n.id === edge.to);
+    const col = colorMap[fromN.type] || '#2E6FD9';
+    const arrId = arrIds[col] || 'arr0';
+
+    const s = getRight(fromEl);
+    const e = getLeft(toEl);
+    const cx1 = s.x + (e.x - s.x) * 0.45;
+    const cx2 = e.x - (e.x - s.x) * 0.45;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', `M${s.x},${s.y} C${cx1},${s.y} ${cx2},${e.y} ${e.x},${e.y}`);
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke', col);
+    path.setAttribute('stroke-width','1.5');
+    path.setAttribute('stroke-opacity','0.6');
+    path.setAttribute('marker-end', `url(#${arrId})`);
+    svgEl.appendChild(path);
+
+    // Label no meio
+    if (edge.label) {
+      const mx = (s.x + e.x) / 2;
+      const my = (s.y + e.y) / 2;
+      const fo = document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
+      fo.setAttribute('x', mx - 60);
+      fo.setAttribute('y', my - 12);
+      fo.setAttribute('width','120');
+      fo.setAttribute('height','24');
+      fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" style="background:rgba(10,15,26,.9);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:2px 8px;font-size:9px;font-weight:700;color:rgba(255,255,255,.5);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px">${edge.label}</div>`;
+      svgEl.appendChild(fo);
+    }
+  });
+}
+
+drawEdges();
+
+// Re-draw periodicamente para garantir sincronia
+setInterval(drawEdges, 500);
+</script>
+</body>
+</html>
